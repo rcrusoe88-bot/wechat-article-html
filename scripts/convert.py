@@ -20,6 +20,7 @@ LABEL_FONT = "'Caveat', 'Segoe Print', 'Bradley Hand', cursive"
 FONT_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 DEFAULT_QR_PATH = Path(__file__).resolve().parents[1] / "assets" / "images" / "qr-placeholder.png"
 LAYOUT_VERSION = "1.0"
+BRAND = "信使引擎"
 
 
 @dataclass(frozen=True)
@@ -90,7 +91,7 @@ def _subset_font_data_uri(font_path: Path, text: str) -> str:
 
 
 def _document_text(blocks: list[Block], title: str, subtitle: str, author: str) -> str:
-    fixed = "MORE TO READ NOTE CHAPTER 关注公众号 长按识别二维码 阅读更多内容 二维码"
+    fixed = f"MORE TO READ NOTE CHAPTER 关注公众号 长按识别二维码 阅读更多内容 二维码 {BRAND}"
     parts = [title, subtitle, author, fixed]
     for block in blocks:
         parts.extend([block.text, block.caption, *block.items])
@@ -566,17 +567,17 @@ def _footer(theme: Theme, qr_data_uri: str) -> str:
         history = []
         for index in range(1, 4):
             history.append(f'<div data-history-item="{index}" style="margin:0;padding:16px 0;border-top:1px solid {theme.border};"><p style="margin:0 0 5px;font:700 11px {LABEL_FONT};color:{theme.primary};">READ / {index:02d}</p><p style="margin:0;font-size:15px;line-height:1.65;color:{theme.text};"><!-- HISTORY_TITLE_{index} -->往期文章标题 {index}</p><p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:{theme.muted};"><!-- HISTORY_LINK_{index} -->阅读全文</p></div>')
-        return f'<footer data-fixed-footer="true" style="padding:40px 28px 44px;background:{theme.surface};border-top:2px solid {theme.primary};"><section style="margin:0 0 30px;"><p style="margin:0 0 8px;font:700 12px {LABEL_FONT};color:{theme.primary};">MORE TO READ</p>{"".join(history)}</section><section style="padding:24px 0 0;text-align:center;border-top:1px solid {theme.border};"><p style="margin:0;font-size:17px;font-weight:700;color:{theme.text};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
+        return f'<footer data-fixed-footer="true" style="padding:40px 28px 44px;background:{theme.surface};border-top:2px solid {theme.primary};"><section style="margin:0 0 30px;"><p style="margin:0 0 8px;font:700 12px {LABEL_FONT};color:{theme.primary};">MORE TO READ</p>{"".join(history)}</section><section style="padding:24px 0 0;text-align:center;border-top:1px solid {theme.border};"><p style="margin:0 0 8px;font:700 11px {LABEL_FONT};color:{theme.primary};letter-spacing:0.08em;">{BRAND}</p><p style="margin:0;font-size:17px;font-weight:700;color:{theme.text};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
     if theme.variant == "esther":
         history = []
         for index in range(1, 4):
             history.append(f'<div data-history-item="{index}" style="margin:0 0 11px;padding:15px 16px;background:{theme.surface};border:1px solid {theme.border};border-radius:12px;"><p style="margin:0;font-size:15px;line-height:1.65;color:{theme.text};"><!-- HISTORY_TITLE_{index} -->往期文章标题 {index}</p><p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:#e84a5f;"><!-- HISTORY_LINK_{index} -->阅读全文</p></div>')
-        return f'<footer data-fixed-footer="true" style="padding:38px 24px 42px;background:#faf6eb;border-top:1px solid {theme.border};"><section style="margin:0 0 30px;"><p style="margin:0 0 16px;font:700 13px {LABEL_FONT};color:{theme.primary};">MORE NOTES</p>{"".join(history)}</section><section style="padding:24px 18px;text-align:center;background:{theme.surface};border:2px solid {theme.secondary};border-radius:14px;"><p style="margin:0;font-size:17px;font-weight:700;color:{theme.text};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
+        return f'<footer data-fixed-footer="true" style="padding:38px 24px 42px;background:#faf6eb;border-top:1px solid {theme.border};"><section style="margin:0 0 30px;"><p style="margin:0 0 16px;font:700 13px {LABEL_FONT};color:{theme.primary};">MORE NOTES</p>{"".join(history)}</section><section style="padding:24px 18px;text-align:center;background:{theme.surface};border:2px solid {theme.secondary};border-radius:14px;"><p style="margin:0 0 8px;font:700 11px {LABEL_FONT};color:#e84a5f;letter-spacing:0.08em;">{BRAND}</p><p style="margin:0;font-size:17px;font-weight:700;color:{theme.text};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
     if theme.variant == "punk":
         history = []
         for index in range(1, 4):
             history.append(f'<div data-history-item="{index}" style="margin:0 0 10px;padding:14px 15px;background:#f7faff;border-left:5px solid {theme.primary};"><p style="margin:0 0 5px;font:700 11px {LABEL_FONT};color:{theme.primary};">READ / {index:02d}</p><p style="margin:0;font-size:15px;line-height:1.65;color:{theme.text};"><!-- HISTORY_TITLE_{index} -->往期文章标题 {index}</p><p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:{theme.primary};"><!-- HISTORY_LINK_{index} -->阅读全文</p></div>')
-        return f'<footer data-fixed-footer="true" style="padding:36px 22px 42px;background:#ffffff;border-top:9px solid {theme.primary};"><section style="margin:0 0 30px;"><p style="margin:0 0 16px;font:700 13px {LABEL_FONT};color:{theme.primary};">MORE PRACTICE</p>{"".join(history)}</section><section style="padding:24px 18px;text-align:center;background:{theme.surface};border-top:5px solid {theme.secondary};"><p style="margin:0;font-size:17px;font-weight:700;color:{theme.primary};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
+        return f'<footer data-fixed-footer="true" style="padding:36px 22px 42px;background:#ffffff;border-top:9px solid {theme.primary};"><section style="margin:0 0 30px;"><p style="margin:0 0 16px;font:700 13px {LABEL_FONT};color:{theme.primary};">MORE PRACTICE</p>{"".join(history)}</section><section style="padding:24px 18px;text-align:center;background:{theme.surface};border-top:5px solid {theme.secondary};"><p style="margin:0 0 8px;font:700 11px {LABEL_FONT};color:{theme.primary};letter-spacing:0.08em;">{BRAND}</p><p style="margin:0;font-size:17px;font-weight:700;color:{theme.primary};">关注公众号</p><p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:{theme.muted};">长按识别二维码，阅读更多内容</p>{qr}</section></footer>'
     raise ValueError(f"unsupported theme variant: {theme.variant}")
 
 

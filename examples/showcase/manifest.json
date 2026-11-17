@@ -16,22 +16,22 @@
       "key": "kami",
       "name": "Kami 纸感",
       "wechat": "kami.wechat.html",
-      "bytes": 11659,
-      "sha256": "8607377708572d2437299c4ecc492551409683301e456562ab847b7f8bb32d5a"
+      "bytes": 11769,
+      "sha256": "d21244f1a4f5a0beb302cd617c89485d5f51e8f3ff43edf551d27edddb8caee7"
     },
     {
       "key": "esther",
       "name": "Esther 组件",
       "wechat": "esther.wechat.html",
-      "bytes": 14162,
-      "sha256": "e764fcd1112fb35c52268c931477a37cf995be28e2b18aabe5069d93aab4387e"
+      "bytes": 14272,
+      "sha256": "11d08712fe4f264306f06237a744eebb1ab767d937a87e168dedbb979199b965"
     },
     {
       "key": "punk",
       "name": "Punk 微排",
       "wechat": "punk.wechat.html",
-      "bytes": 13844,
-      "sha256": "1cabdc72cbe53b902e388e26861d3ac700738080ef9f07ee432d7df4c82eab37"
+      "bytes": 13954,
+      "sha256": "7a806612afdf748aaf11b43571256a6985e68b728e2b5e2dbdbf74b6863cfc5f"
     }
   ]
 }

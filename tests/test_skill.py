@@ -58,6 +58,21 @@ class SkillPackageTests(unittest.TestCase):
             self.assertNotIn("embedded_fonts=True", content, script.name)
             self.assertNotIn("preview_fonts=True", content, script.name)
 
+    def test_brand_is_messenger_engine_everywhere(self) -> None:
+        files = [
+            ROOT / "SKILL.md",
+            ROOT / "README.md",
+            ROOT / "references" / "themes.md",
+            ROOT / "references" / "quality.md",
+            ROOT / "scripts" / "convert.py",
+            ROOT / "scripts" / "validate_html.py",
+            ROOT / "agents" / "openai.yaml",
+        ]
+        combined = "\n".join(path.read_text(encoding="utf-8") for path in files)
+        self.assertNotIn("RNAscript", combined)
+        self.assertNotIn("rnascript", combined)
+        self.assertIn("信使引擎", combined)
+
     def test_skill_contract_is_wechat_only(self) -> None:
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         prompt = (ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")

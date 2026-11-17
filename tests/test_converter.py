@@ -13,6 +13,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 from convert import (  # noqa: E402
     Block,
+    BRAND,
     DEFAULT_QR_PATH,
     LABEL_FONT,
     LAYOUT_VERSION,
@@ -167,6 +168,17 @@ class ConverterTests(unittest.TestCase):
             self.assertIn("data:image/png;base64,", document)
             self.assertNotIn("data-qr-placeholder", document)
             self.assertNotIn("QR_CODE_IMAGE_BASE64_PLACEHOLDER", document)
+
+    def test_every_theme_renders_the_brand_label_once(self) -> None:
+        blocks = parse_markdown("正文", ROOT)
+        for key in THEMES:
+            document = render_html(blocks, "标题", key, wechat_mode=True)
+            self.assertEqual(validate_html(document, key), [], key)
+            self.assertEqual(document.count(BRAND), 1, key)
+            self.assertNotIn("RNAscript", document)
+            # Brand must sit inside the footer, above the follow module.
+            self.assertIn(f'letter-spacing:0.08em;">{BRAND}</p>', document)
+            self.assertGreater(document.index(BRAND), document.index('<footer data-fixed-footer="true"'))
 
     def test_list_and_quote_close_before_following_blocks(self) -> None:
         blocks = parse_markdown("- item\n## heading\n> quote\nafter", ROOT)
